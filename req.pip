@@ -1,0 +1,10 @@
+Django>=5.2,<5.3
+mysqlclient>=2.2
+python-dotenv>=1.0
+
+django-filer
+django-admin-sortable2
+easy-thumbnails
+django-polymorphic
+django-mptt
+Pillow

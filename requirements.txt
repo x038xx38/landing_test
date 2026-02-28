@@ -1,0 +1,6 @@
+django-filer
+django-admin-sortable2
+easy-thumbnails
+django-polymorphic
+django-mptt
+Pillow

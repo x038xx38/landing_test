@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+.tox/
+dist/
+build/
+pip-wheel-metadata/
+.ipynb_checkpoints/
+*.log
+
+# Virtualenv
+venv/
+.venv/
+
+# Django
+staticfiles/
+media/
+*.sqlite3
+local_settings.py
+
+# Environment
+.env
+.env.*
+.envrc
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Outfit:wght@300;400;600;800&display=swap');
+
+:root {
+    --nasa-bg: #17191d;
+    --nasa-bg-dark: #0d0f12;
+    --nasa-panel: #21242e;
+    --nasa-accent: #ff342b;
+    --nasa-accent-strong: #ff3b30;
+    --nasa-text: #ffffff;
+    --nasa-muted: rgba(255, 255, 255, 0.7);
+}
+
+body {
+    background-color: var(--nasa-bg) !important;
+    color: var(--nasa-text) !important;
+    font-family: 'Outfit', -apple-system, sans-serif;
+}
+
+.nasa-main {
+    background-color: var(--nasa-bg-dark);
+    min-height: 100vh;
+}
+
+.nasa-container {
+    max-width: 1320px;
+    padding-left: 150px;
+    padding-right: 150px;
+}
+
+.nasa-hero__stack {
+    display: flex;
+    flex-direction: column;
+    gap: 90px;
+}
+
+.nasa-nav {
+    background-color: var(--nasa-bg);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    min-height: 100px;
+}
+
+.nasa-nav__toggler {
+    color: #ffffff;
+}
+
+.nasa-nav__toggler-icon {
+    stroke: #ffffff;
+}
+
+.nasa-nav__brand {
+    margin-right: 0;
+}
+
+.nasa-nav__list {
+    gap: 45px;
+}
+
+.nasa-nav__link {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--nasa-text);
+}
+
+.nasa-nav__link:hover,
+.nasa-nav__link:focus {
+    opacity: 0.8;
+    color: var(--nasa-text);
+}
+
+.nasa-nav__btn {
+    width: 88px;
+    height: 44px;
+    padding: 12px 18px;
+    border-radius: 4px;
+    background: var(--nasa-accent);
+    border: none;
+    color: var(--nasa-text);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    gap: 10px;
+}
+
+.nasa-hero {
+    padding: 90px 0;
+}
+
+.nasa-hero__intro {
+    max-width: 770px;
+    gap: 10px;
+}
+
+.nasa-hero__title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-align: center;
+}
+
+.nasa-hero__lead {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 30px;
+    letter-spacing: 0.02em;
+    text-align: center;
+    max-width: 770px;
+    opacity: 0.7;
+}
+
+.nasa-hero__earth {
+    width: 100%;
+    max-width: 555px;
+    aspect-ratio: 555 / 457;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.nasa-feature__icon {
+    width: 64px;
+    height: 64px;
+}
+
+.nasa-feature__text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.photos-section {
+    background-color: var(--nasa-panel);
+    padding: 72px 0;
+}
+
+.photos-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 42px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--nasa-text);
+}
+
+.photos-hero {
+    border-radius: 10px;
+    height: 50vh;
+    min-height: 360px;
+    object-fit: cover;
+}
+
+.photos-nav-btn {
+    width: 46px;
+    height: 46px;
+    background-color: var(--nasa-accent-strong);
+    border: none;
+    box-shadow: 0 6px 16px rgba(255, 59, 48, 0.3);
+}
+
+.photos-nav-btn svg {
+    stroke-width: 2.5;
+}
+
+.photos-thumbs__scroll {
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.photos-thumbs__scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.photos-thumb {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    opacity: 0.55;
+    transition: opacity 0.3s ease, border 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.photos-thumb:hover {
+    opacity: 0.8;
+}
+
+.photos-thumb--active {
+    opacity: 1;
+    border: 2px solid #ffffff;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 576px) {
+    .nasa-container {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .nasa-nav__container {
+        gap: 8px;
+        justify-content: flex-start;
+    }
+
+    .nasa-nav__brand {
+        margin-left: 0;
+    }
+
+    .nasa-hero__stack {
+        gap: 0;
+    }
+
+    .nasa-hero {
+        padding: 64px 0;
+    }
+
+    .nasa-hero__title {
+        font-size: 36px;
+    }
+
+    .nasa-hero__lead {
+        font-size: 15px;
+        line-height: 26px;
+    }
+
+    .photos-title {
+        font-size: 32px;
+    }
+
+    .photos-hero {
+        height: 42vh;
+        min-height: 280px;
+    }
+
+    .photos-thumb {
+        width: 84px;
+        height: 84px;
+    }
+}
+
+@media (min-width: 577px) and (max-width: 992px) {
+    .nasa-container {
+        padding-left: 48px;
+        padding-right: 48px;
+    }
+
+    .nasa-hero {
+        padding: 72px 0;
+    }
+
+    .nasa-hero__title {
+        font-size: 46px;
+    }
+
+    .photos-title {
+        font-size: 36px;
+    }
+}

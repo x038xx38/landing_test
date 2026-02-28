@@ -1,0 +1,219 @@
+{% extends "landing/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+<link rel="stylesheet" href="{% static 'landing/css/slider.css' %}">
+{% endblock %}
+
+{% block header %}
+<nav class="navbar navbar-expand-lg nasa-nav">
+    <div class="container nasa-container nasa-nav__container">
+        <button class="navbar-toggler border-0 shadow-none d-lg-none order-1 p-0 nasa-nav__toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#nasaNavbar" aria-controls="nasaNavbar"
+            aria-expanded="false" aria-label="Toggle navigation">
+            <svg class="nasa-nav__toggler-icon" width="30" height="30" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+
+        <a class="navbar-brand m-0 me-auto me-lg-0 order-2 order-lg-1 nasa-nav__brand" href="#" aria-label="NASA">
+            <img src="{% static 'landing/images/nasa-logo.png' %}" class="nasa-nav__logo" width="77" height="64"
+                alt="NASA logo">
+        </a>
+
+        <div class="collapse navbar-collapse justify-content-center order-4 order-lg-2 mt-4 mt-lg-0" id="nasaNavbar">
+            <ul class="navbar-nav justify-content-center align-items-center nasa-nav__list">
+                <li class="nav-item">
+                    <a class="nav-link nasa-nav__link" href="#features">Преимущества</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link nasa-nav__link" href="#photos">Фотографии</a>
+                </li>
+            </ul>
+        </div>
+
+        <a href="#" class="btn order-3 order-lg-3 d-flex align-items-center justify-content-center nasa-nav__btn">
+            Вход
+        </a>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<main class="nasa-main">
+    <section class="nasa-hero" id="features">
+        <div class="container nasa-container">
+
+            <div class="nasa-hero__stack">
+
+                <div class="row text-center">
+                    <div class="col-12 mx-auto d-flex flex-column align-items-center justify-content-center nasa-hero__intro">
+                        <h1 class="mb-0 nasa-hero__title">Космическое агентство</h1>
+                        <p class="mb-0 nasa-hero__lead">
+                            Национальное управление по аэронавтике и исследованию космического
+                            пространства — ведомство, относящееся к федеральному правительству
+                            США и подчиняющееся непосредственно президенту США.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row align-items-center mt-5 mt-lg-0">
+                    <div class="col-lg-6 order-2 order-lg-1 mt-5 mt-lg-0 text-center">
+                        <img src="{% static 'landing/images/earth.png' %}" class="img-fluid shadow-lg nasa-hero__earth"
+                            alt="Earth">
+                    </div>
+
+                    <div class="col-lg-6 order-1 order-lg-2 ps-lg-5">
+                        <div class="row g-4 text-center">
+                            <div class="col-6">
+                                <div class="mb-3 d-flex justify-content-center">
+                                    <img src="{% static 'landing/images/fa6-solid_shuttle-space.png' %}"
+                                        class="nasa-feature__icon" alt="Shuttle">
+                                </div>
+                                <p class="nasa-feature__text mb-0">Спейс шаттлы<br>— пилотируемые<br>корабли</p>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="mb-3 d-flex justify-content-center">
+                                    <img src="{% static 'landing/images/ion_telescope.png' %}" class="nasa-feature__icon"
+                                        alt="Telescope">
+                                </div>
+                                <p class="nasa-feature__text mb-0">Лучшее<br>телескопическое<br>оборудование</p>
+                            </div>
+
+                            <div class="col-6 mt-lg-4">
+                                <div class="mb-3 d-flex justify-content-center">
+                                    <img src="{% static 'landing/images/bi_moon-stars-fill.png' %}"
+                                        class="nasa-feature__icon" alt="Moon">
+                                </div>
+                                <p class="nasa-feature__text mb-0">
+                                    Исследовательские<br>станции на Луне — шаг<br>к новым открытиям!
+                                </p>
+                            </div>
+
+                            <div class="col-6 mt-lg-4">
+                                <div class="mb-3 d-flex justify-content-center">
+                                    <img src="{% static 'landing/images/bxs_medal.png' %}" class="nasa-feature__icon"
+                                        alt="Medal">
+                                </div>
+                                <p class="nasa-feature__text mb-0">Золотая медаль<br>по научным<br>исследованиям</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="photos-section" id="photos">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <h2 class="mb-0 photos-title">Фотографии</h2>
+            </div>
+
+            <div class="row justify-content-center mb-4">
+                <div class="col-12 col-lg-10">
+                    {% if slides %}
+                    <div class="js-photos-main">
+                        {% for slide in slides %}
+                        <div>
+                            <img src="{{ slide.image.url }}" class="img-fluid w-100 photos-hero"
+                                alt="{{ slide.title|default:'Фото' }}" data-full="{{ slide.image.url }}">
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop"
+                        class="img-fluid w-100 photos-hero" alt="Sunrise over alien planet">
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="row align-items-center justify-content-center px-2 px-lg-0">
+                <div class="col-12 col-lg-10">
+                    <div class="d-flex align-items-center justify-content-between gap-3 photos-thumbs">
+                        <button
+                            class="rounded-circle p-0 d-none d-lg-flex align-items-center justify-content-center photos-nav-btn photos-nav-btn--prev"
+                            aria-label="Previous photo">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="19" y1="12" x2="5" y2="12"></line>
+                                <polyline points="12 19 5 12 12 5"></polyline>
+                            </svg>
+                        </button>
+
+                        <div class="flex-grow-1 photos-thumbs__scroll">
+                            {% if slides %}
+                            <div class="js-photos-thumbs">
+                                {% for slide in slides %}
+                                <div>
+                                    <img src="{{ slide.image.url }}" class="photos-thumb"
+                                        alt="{{ slide.title|default:'Фото' }}">
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% else %}
+                            <div class="d-flex gap-3 gap-lg-4 justify-content-lg-center pb-2">
+                                <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=200&auto=format&fit=crop"
+                                    class="photos-thumb" alt="Stars">
+                                <img src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?q=80&w=200&auto=format&fit=crop"
+                                    class="photos-thumb" alt="Galaxy">
+                                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=200&auto=format&fit=crop"
+                                    class="photos-thumb photos-thumb--active" alt="Sunrise">
+                                <img src="https://images.unsplash.com/photo-1464802686167-b939a6910659?q=80&w=200&auto=format&fit=crop"
+                                    class="photos-thumb" alt="Eclipse">
+                                <img src="https://images.unsplash.com/photo-1549646427-46484e036e64?q=80&w=200&auto=format&fit=crop"
+                                    class="photos-thumb" alt="Milky Way">
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <button
+                            class="rounded-circle p-0 d-none d-lg-flex align-items-center justify-content-center photos-nav-btn photos-nav-btn--next"
+                            aria-label="Next photo">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="galleryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content bg-dark">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title visually-hidden">Галерея</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body d-flex align-items-center justify-content-center">
+                    <button type="button" class="btn gallery-nav-btn gallery-nav-btn--prev" aria-label="Previous image">
+                        ‹
+                    </button>
+                    <img class="gallery-image" src="" alt="Фото">
+                    <button type="button" class="btn gallery-nav-btn gallery-nav-btn--next" aria-label="Next image">
+                        ›
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+<script src="{% static 'landing/js/slider.js' %}"></script>
+{% endblock %}
